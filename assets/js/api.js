@@ -29,16 +29,16 @@
     }
   }
 
-  function request() {
+  function request(url, origin) {
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = controller
       ? global.setTimeout(function () {
           controller.abort();
-        }, cfg.requestTimeout)
+        }, cfg.requestTimeout || 8000)
       : null;
 
     return global
-      .fetch(cfg.apiUrl, {
+      .fetch(url, {
         method: "GET",
         mode: "cors",
         cache: "no-store",
@@ -51,7 +51,13 @@
       })
       .then(function (data) {
         if (!Array.isArray(data)) throw new Error("Schedule feed returned an unexpected payload");
-        return data;
+        var matches = dedupe(
+          data.map(function (raw) {
+            return global.MSNormalize.match(raw, origin);
+          }).filter(Boolean)
+        );
+        if (!matches.length) throw new Error("Schedule feed is empty or invalid");
+        return matches;
       })
       .finally(function () {
         if (timer) global.clearTimeout(timer);
@@ -64,6 +70,24 @@
       if (!m || !m.id || seen[m.id]) return false;
       seen[m.id] = true;
       return true;
+    });
+  }
+
+  function requestWithFallback() {
+    return request(cfg.apiUrl, cfg.apiOrigin).catch(function (primaryError) {
+      if (!cfg.apiFallbackUrl || cfg.apiFallbackUrl === cfg.apiUrl) throw primaryError;
+
+      return request(cfg.apiFallbackUrl, cfg.apiFallbackOrigin || cfg.apiOrigin).catch(function (fallbackError) {
+        var error = new Error(
+          "Primary and fallback schedule feeds failed. Primary: " +
+            (primaryError.message || primaryError) +
+            "; fallback: " +
+            (fallbackError.message || fallbackError)
+        );
+        error.primaryError = primaryError;
+        error.fallbackError = fallbackError;
+        throw error;
+      });
     });
   }
 
@@ -83,10 +107,8 @@
 
       if (inflight) return inflight;
 
-      inflight = request()
-        .then(function (raw) {
-          var matches = dedupe(raw.map(global.MSNormalize.match).filter(Boolean));
-          if (!matches.length) throw new Error("Schedule feed is empty");
+      inflight = requestWithFallback()
+        .then(function (matches) {
           writeCache(matches);
           return {
             matches: matches,

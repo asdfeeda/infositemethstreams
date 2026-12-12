@@ -4,22 +4,22 @@
 
   var cfg = global.MS_CONFIG;
 
-  function absoluteUrl(url) {
+  function absoluteUrl(url, origin) {
     if (!url || typeof url !== "string") return "";
     if (/^https?:\/\//i.test(url)) return url;
     if (url.indexOf("//") === 0) return "https:" + url;
-    return cfg.apiOrigin + (url.charAt(0) === "/" ? url : "/" + url);
+    return (origin || cfg.apiOrigin).replace(/\/$/, "") + (url.charAt(0) === "/" ? url : "/" + url);
   }
 
   function text(value) {
     return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
   }
 
-  function team(raw) {
+  function team(raw, origin) {
     if (!raw || typeof raw !== "object") return null;
     var name = text(raw.name);
     if (!name) return null;
-    return { name: name, badge: absoluteUrl(raw.badge) };
+    return { name: name, badge: absoluteUrl(raw.badge, origin) };
   }
 
   function source(raw, index) {
@@ -31,7 +31,7 @@
     };
   }
 
-  function match(raw) {
+  function match(raw, origin) {
     if (!raw || typeof raw !== "object" || !raw.id) return null;
 
     var start = Number(raw.date);
@@ -40,8 +40,8 @@
     var end = Number(raw.ends_at);
     if (!isFinite(end) || end <= 0) end = start + 150 * 60 * 1000;
 
-    var home = team(raw.teams && raw.teams.home);
-    var away = team(raw.teams && raw.teams.away);
+    var home = team(raw.teams && raw.teams.home, origin);
+    var away = team(raw.teams && raw.teams.away, origin);
 
     var scores = raw.scores && typeof raw.scores === "object" ? raw.scores : null;
 
@@ -51,7 +51,7 @@
       category: text(raw.category) || "other",
       leagueId: text(raw.league_id).toLowerCase() || (raw.league && text(raw.league.id).toLowerCase()) || "",
       leagueName: text(raw.league_name) || text(raw.tag) || (raw.league && text(raw.league.name)) || "",
-      leagueLogo: absoluteUrl(raw.league_logo || (raw.league && raw.league.logo)),
+      leagueLogo: absoluteUrl(raw.league_logo || (raw.league && raw.league.logo), origin),
       startTime: start,
       endTime: end,
       teams: { home: home, away: away },
@@ -63,7 +63,7 @@
           }
         : null,
       venue: raw.venue ? [text(raw.venue.name), text(raw.venue.city)].filter(Boolean).join(", ") : "",
-      poster: absoluteUrl(raw.poster),
+      poster: absoluteUrl(raw.poster, origin),
       popular: !!raw.popular,
       odds: raw.odds || null,
       sources: Array.isArray(raw.sources) ? raw.sources.map(source).filter(Boolean) : []

@@ -139,11 +139,13 @@
   };
 
   global.MS_CONFIG = {
-    apiUrl: "https://api.reedstreams.link/api/matches/all",
-    apiOrigin: "https://api.reedstreams.link",
-    cacheKey: "ms:matches:v1",
+    apiUrl: "https://reedstreams.pk/api/matches/all",
+    apiFallbackUrl: "https://reedstreams.st/api/matches/all",
+    apiOrigin: "https://reedstreams.pk",
+    apiFallbackOrigin: "https://reedstreams.st",
+    cacheKey: "ms:matches:v2",
     cacheTtl: 60 * 1000,
-    requestTimeout: 12000,
+    requestTimeout: 8000,
     finishedGraceMs: 3 * 60 * 60 * 1000,
     refreshMs: 60 * 1000,
     imgPath: "dq-content/themes/themes1/img/",
