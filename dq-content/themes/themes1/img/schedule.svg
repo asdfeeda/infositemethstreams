@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Full schedule">
+  <rect x="5" y="7" width="38" height="36" rx="7" fill="#12333f"/>
+  <path d="M5 14a7 7 0 0 1 7-7h24a7 7 0 0 1 7 7v3H5z" fill="#00ffd5"/>
+  <rect x="13" y="3" width="4" height="8" rx="2" fill="#e7eef6"/>
+  <rect x="31" y="3" width="4" height="8" rx="2" fill="#e7eef6"/>
+  <rect x="12" y="23" width="10" height="3" rx="1.5" fill="#7dffe8"/>
+  <rect x="12" y="30" width="10" height="3" rx="1.5" fill="#7dffe8"/>
+  <rect x="12" y="37" width="10" height="3" rx="1.5" fill="#7dffe8"/>
+  <rect x="26" y="23" width="10" height="3" rx="1.5" fill="#4a6b78"/>
+  <rect x="26" y="30" width="10" height="3" rx="1.5" fill="#4a6b78"/>
+  <rect x="26" y="37" width="10" height="3" rx="1.5" fill="#4a6b78"/>
+</svg>

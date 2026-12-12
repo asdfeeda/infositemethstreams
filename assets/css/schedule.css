@@ -1,0 +1,419 @@
+/* MethStreams schedule pages — matches the original league page design */
+
+body {
+  background: #0e1621;
+  color: #fff;
+}
+
+/* Header layout — index.css turns every <header> into a centered flex row. */
+.main-toolbar {
+  display: block;
+}
+
+.toolbar-inner {
+  width: 100%;
+}
+
+.toolbar-links a.is-active {
+  background: #4ecdc4;
+  color: #06251f;
+}
+
+/* Intro */
+.schedule-hint {
+  text-align: center;
+  margin: 0 0 22px;
+}
+
+.schedule-hint p {
+  margin: 0;
+}
+
+/* Controls */
+.schedule-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 18px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #cbd5dd;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(78, 205, 196, 0.12);
+  border-color: rgba(78, 205, 196, 0.5);
+}
+
+.filter-btn.active {
+  background: #4ecdc4;
+  border-color: #4ecdc4;
+  color: #06251f;
+}
+
+.filter-btn .count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.filter-btn.active .count {
+  background: rgba(6, 37, 31, 0.2);
+}
+
+.schedule-search {
+  flex: 1 1 240px;
+  max-width: 320px;
+}
+
+.schedule-search input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  padding: 9px 13px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.schedule-search input::placeholder {
+  color: #93a4b1;
+}
+
+.schedule-search input:focus {
+  outline: none;
+  border-color: #4ecdc4;
+  box-shadow: 0 0 0 2px rgba(78, 205, 196, 0.16);
+}
+
+.schedule-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 28px;
+  margin: 10px 0 0;
+  color: #8ca2ad;
+  font-size: 0.8rem;
+}
+
+.schedule-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.refresh-btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #cbd5dd;
+  padding: 6px 13px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  border-color: #4ecdc4;
+  color: #4ecdc4;
+}
+
+.refresh-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.refresh-btn.is-busy::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 7px;
+  border: 2px solid #4ecdc4;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: ms-spin 0.7s linear infinite;
+}
+
+@keyframes ms-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Date groups and match cards */
+.schedule-day h2,
+.schedule-day .custom-date-heading {
+  animation: none;
+}
+
+.custom-date-heading {
+  font-size: 1.15rem;
+  margin: 22px 0 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+
+.schedule-card {
+  animation: none;
+}
+
+.schedule-card-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: transparent;
+}
+
+.schedule-card .card-content {
+  min-width: 0;
+}
+
+.schedule-card .card-title {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.schedule-card .card-subtitle {
+  color: #ddd;
+}
+
+.card-live {
+  color: #ff8fa3;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.card-final {
+  color: #d5e2e8;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Skeleton */
+.schedule-skeleton .sk-date {
+  height: 38px;
+  margin: 22px 0 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sk-card {
+  animation: none;
+}
+
+.sk-logo {
+  display: block;
+  width: 50px;
+  height: 50px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sk-line {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #1b3a44 25%, #26525f 37%, #1b3a44 63%);
+  background-size: 400% 100%;
+  animation: ms-shimmer 1.4s ease infinite;
+}
+
+.sk-title {
+  width: min(60%, 520px);
+  margin-bottom: 8px;
+}
+
+.sk-sub {
+  width: 180px;
+  height: 11px;
+}
+
+@keyframes ms-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Empty and error states */
+.state-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 52px 24px;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.state-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.state-title {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  font-size: 1.2rem;
+  animation: none;
+}
+
+.state-title::before {
+  content: none;
+}
+
+.state-text {
+  margin: 0 auto;
+  max-width: 520px;
+  color: #b9c7ce;
+  line-height: 1.6;
+}
+
+.state-retry {
+  margin-top: 20px;
+  border: 0;
+  background: #4ecdc4;
+  color: #06251f;
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.state-retry:hover {
+  background: #7dffe8;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 50px;
+  padding: 24px 20px;
+  background: #0a0a0a;
+  border-top: 1px solid #1e1e1e;
+  text-align: center;
+  color: #93a0ad;
+  font-size: 0.85rem;
+}
+
+.site-footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.site-footer p {
+  margin: 6px 0;
+}
+
+.site-footer a {
+  color: #c7d4e1;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+.site-footer a:hover {
+  color: #4ecdc4;
+}
+
+.footer-note {
+  color: #7c8b99;
+}
+
+.footer-disclaimer {
+  color: #6b7987;
+  font-size: 0.78rem;
+}
+
+/* Small screens */
+@media (max-width: 768px) {
+  .schedule-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .schedule-search {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+
+  .schedule-card {
+    padding: 12px 14px;
+  }
+
+  .schedule-card-logo,
+  .sk-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .schedule-card .card-left {
+    gap: 14px;
+  }
+
+  .custom-date-heading {
+    font-size: 1rem;
+    margin: 18px 0 10px;
+    padding: 9px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-btn {
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+
+  .schedule-card .card-title {
+    font-size: 0.95rem;
+  }
+
+  .schedule-card .card-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .sk-title {
+    width: 70%;
+  }
+}
