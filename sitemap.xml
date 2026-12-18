@@ -1,127 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Homepage -->
-  <url>
-    <loc>https://methstreams.rocks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- Full Schedule -->
-  <url>
-    <loc>https://methstreams.rocks/fullschedule/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- League and Sports Pages -->
-  <url>
-    <loc>https://methstreams.rocks/nfl/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/nba/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/mlb/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/nhl/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/mma/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/boxing/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/ncaa/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/ncaab/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/soccer/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/f1/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/wnba/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/wwe/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Static Pages -->
-  <url>
-    <loc>https://methstreams.rocks/contact/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/dmca/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <url>
-    <loc>https://methstreams.rocks/privacy/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
+  <url><loc>https://methstreamstv.rocks/</loc></url>
+  <url><loc>https://methstreamstv.rocks/fullschedule/</loc></url>
+  <url><loc>https://methstreamstv.rocks/nfl/</loc></url>
+  <url><loc>https://methstreamstv.rocks/nba/</loc></url>
+  <url><loc>https://methstreamstv.rocks/mlb/</loc></url>
+  <url><loc>https://methstreamstv.rocks/nhl/</loc></url>
+  <url><loc>https://methstreamstv.rocks/mma/</loc></url>
+  <url><loc>https://methstreamstv.rocks/boxing/</loc></url>
+  <url><loc>https://methstreamstv.rocks/ncaa/</loc></url>
+  <url><loc>https://methstreamstv.rocks/ncaab/</loc></url>
+  <url><loc>https://methstreamstv.rocks/soccer/</loc></url>
+  <url><loc>https://methstreamstv.rocks/f1/</loc></url>
+  <url><loc>https://methstreamstv.rocks/wnba/</loc></url>
+  <url><loc>https://methstreamstv.rocks/wwe/</loc></url>
+  <url><loc>https://methstreamstv.rocks/contact/</loc></url>
+  <url><loc>https://methstreamstv.rocks/dmca/</loc></url>
+  <url><loc>https://methstreamstv.rocks/privacy/</loc></url>
 </urlset>
